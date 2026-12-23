@@ -60,8 +60,7 @@ describe("homeMetadata", () => {
   /*
    * The widths a result actually renders at. Past them the tail is replaced by
    * an ellipsis, so a title or description that overruns is not merely long —
-   * its last clause is unread, and these two strings put the price and the "no
-   * auction" claim near the end.
+   * its last clause is unread.
    */
   it("keeps the search title and description inside what a result renders", () => {
     expect(SEARCH_TITLE.length).toBeLessThanOrEqual(60);
@@ -75,7 +74,7 @@ describe("homeMetadata", () => {
    * diverge and this fails rather than the ranking quietly doing so.
    */
   it("opens the h1 and the search title on the same phrase", () => {
-    const lead = "Buy a square of ad space";
+    const lead = "The Holdit wall";
     expect(SEARCH_TITLE.startsWith(lead)).toBe(true);
     expect(WALL_HEADING.startsWith(lead)).toBe(true);
   });
