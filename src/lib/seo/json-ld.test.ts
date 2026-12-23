@@ -19,6 +19,11 @@ describe("wallGraph", () => {
     ],
   };
 
+  it("omits the product when checkout is closed", () => {
+    const graph = wallGraph(state, "https://holdit.lol", false);
+    expect(graph.map((node) => node["@type"])).toEqual(["WebSite", "ItemList"]);
+  });
+
   it("uses the same site name and description as the document title", () => {
     const site = wallGraph(state, "https://holdit.lol").find((node) => node["@type"] === "WebSite");
     expect(site).toMatchObject({ name: SITE_NAME, description: SITE_DESCRIPTION });
@@ -35,7 +40,7 @@ describe("wallGraph", () => {
    * `price` missing.
    */
   it("gives the square an absolute image and a price Google will read", () => {
-    const product = wallGraph(state, "https://holdit.lol").find(
+    const product = wallGraph(state, "https://holdit.lol", true).find(
       (node) => node["@type"] === "Product",
     );
 
@@ -55,7 +60,7 @@ describe("wallGraph", () => {
    * "from a dollar"; a bare `price` would claim a dollar is what it costs.
    */
   it("prices the square as a floor rather than a fixed amount", () => {
-    const product = wallGraph(state, "https://holdit.lol").find(
+    const product = wallGraph(state, "https://holdit.lol", true).find(
       (node) => node["@type"] === "Product",
     );
     const offers = (product as { offers: Record<string, unknown> }).offers;

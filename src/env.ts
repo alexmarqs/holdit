@@ -12,6 +12,8 @@ export const env = loadEnvConfig({
   server: {
     DATABASE_URL: z.url(),
 
+    HOLDIT_CHECKOUT_ENABLED: z.stringbool({ truthy: ["true"], falsy: ["false"] }).default(false),
+
     // Optional: without them the webhook answers 503, and checkout answers 503 in
     // production or records the purchase directly (no payment) in development.
     STRIPE_SECRET_KEY: z.string().startsWith("sk_").optional(),

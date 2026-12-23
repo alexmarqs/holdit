@@ -9,6 +9,7 @@ import { db } from "@holdit/db/client";
 import { buy, InvalidTargetError } from "@holdit/db/queries/purchases";
 import { NextResponse } from "next/server";
 import { z } from "zod";
+import { env } from "@/env";
 import { externalWebsiteClient } from "@/lib/external-website-client";
 import { stripeClient } from "@/lib/stripe-client";
 import { normalizeTarget } from "@/lib/utils/domain";
@@ -38,6 +39,13 @@ const CreateCheckoutRequest = z.object({
  * refused in production: it would be a way to take space for free.
  */
 export async function POST(request: Request) {
+  if (!env.HOLDIT_CHECKOUT_ENABLED) {
+    return NextResponse.json(
+      { error: "Holdit is no longer accepting new purchases." },
+      { status: 503 },
+    );
+  }
+
   const ip = clientIp(request);
 
   const limited = await rateLimit("checkout", ip, { limit: 5, windowSeconds: 60 });

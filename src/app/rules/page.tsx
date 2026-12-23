@@ -20,7 +20,7 @@ const TEN_K = formatMoney(1_000_000);
 export const metadata: Metadata = leafPage({
   title: "Rules",
   description:
-    "How a square works: spend from $1, live-spend shares, visual sizing, caps, decay, and moderation.",
+    "How Holdit squares work, including shares, visual sizing, caps, decay, and moderation.",
   path: "/rules",
 });
 
@@ -47,7 +47,11 @@ export default function RulesPage() {
     <div className="mx-auto w-full max-w-3xl px-4 pt-5 pb-16">
       <PageHead
         title="Rules"
-        lede="No auction. No countdown. You pay, you hold a square, it fades."
+        lede={
+          env.HOLDIT_CHECKOUT_ENABLED
+            ? "No auction. No countdown. You pay, you hold a square, it fades."
+            : "Payments are closed. These rules explain how existing squares work."
+        }
       />
 
       <Section title="How a square works">

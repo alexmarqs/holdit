@@ -19,8 +19,8 @@ export function SiteFooter() {
             </span>
           </Link>
           <p className="mt-3 max-w-sm text-sm leading-relaxed text-muted-foreground">
-            Hold a square on a wall of everyone paying for attention, sized by spend. No auction, no
-            bidding, no leaderboard to climb.
+            An experiment in sharing a wall, with squares sized by each holder’s share of live
+            spend.
           </p>
         </div>
         <div className="flex flex-col gap-2">

@@ -5,6 +5,11 @@ const getMapState = vi.fn();
 const buy = vi.fn();
 const rateLimit = vi.fn();
 const createSession = vi.fn();
+const { checkoutConfig } = vi.hoisted(() => ({
+  checkoutConfig: { HOLDIT_CHECKOUT_ENABLED: true },
+}));
+
+vi.mock("@/env", () => ({ env: checkoutConfig }));
 
 vi.mock("@holdit/db/client", () => ({ db: {} }));
 vi.mock("@holdit/db/queries/map", () => ({ getMapState }));
@@ -38,6 +43,7 @@ function post(body: unknown) {
 
 describe("POST /api/checkout", () => {
   beforeEach(() => {
+    checkoutConfig.HOLDIT_CHECKOUT_ENABLED = true;
     getMapState.mockReset();
     buy.mockReset();
     createSession.mockReset();
@@ -45,6 +51,18 @@ describe("POST /api/checkout", () => {
     rateLimit.mockResolvedValue({ ok: true, enforced: false });
     getMapState.mockResolvedValue({ standings: [] });
     createSession.mockResolvedValue({ url: "https://checkout.stripe.com/session" });
+  });
+
+  it("rejects new purchases when checkout is closed", async () => {
+    checkoutConfig.HOLDIT_CHECKOUT_ENABLED = false;
+
+    const response = await post({ target: "linear.app", amountCents: 1000 });
+    expect(response.status).toBe(503);
+    expect(await response.json()).toEqual({
+      error: "Holdit is no longer accepting new purchases.",
+    });
+    expect(createSession).not.toHaveBeenCalled();
+    expect(buy).not.toHaveBeenCalled();
   });
 
   it("still charges a square that is already at the max size — extra is hold, not size", async () => {
