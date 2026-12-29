@@ -27,6 +27,7 @@ const FAVICON_MAX_BYTES = 256 * 1024;
 
 const SITE_TIMEOUT_MS = 3_000;
 const SITE_MAX_BYTES = 96 * 1024;
+const USER_AGENT = "holdit.lol/1.0 (+https://holdit-lol.vercel.app)";
 
 const BLOCKED_HOST =
   /^(localhost$|.*\.local$|.*\.internal$|127\.|10\.|192\.168\.|169\.254\.|172\.(1[6-9]|2\d|3[01])\.|\[?::1\]?$|0\.0\.0\.0$)/i;
@@ -102,7 +103,7 @@ async function fetchCachedFavicon(url: string): Promise<Response> {
   try {
     return await Promise.race([
       fetch(url, {
-        headers: { accept: "image/*", "user-agent": "holdit.lol/1.0 (+https://holdit.lol)" },
+        headers: { accept: "image/*", "user-agent": USER_AGENT },
         cache: "force-cache",
         next: { revalidate: FAVICON_DATA_REVALIDATE_SECONDS },
       }),
@@ -161,7 +162,7 @@ async function scrapeDescription(target: string): Promise<string | null> {
         // buyer's — stripe.com came back in Portuguese, which is not a line
         // anyone chose to put on their square.
         "accept-language": "en-GB,en;q=0.9",
-        "user-agent": "holdit.lol/1.0 (+https://holdit.lol)",
+        "user-agent": USER_AGENT,
       },
       signal: AbortSignal.timeout(SITE_TIMEOUT_MS),
       redirect: "follow",
