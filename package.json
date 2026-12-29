@@ -5,7 +5,7 @@
   "description": "A wall of everyone paying for attention, sized by live spend.",
   "license": "MIT",
   "author": "Alexandre Marques",
-  "homepage": "https://holdit.lol",
+  "homepage": "https://holdit-lol.vercel.app",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/alexmarqs/holdit.lol.git"

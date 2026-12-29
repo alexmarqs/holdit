@@ -7,9 +7,16 @@ import { env } from "@/env";
  */
 
 function resolveSiteUrl(): string {
-  if (env.NEXT_PUBLIC_APP_URL) return env.NEXT_PUBLIC_APP_URL;
-  if (env.VERCEL_PROJECT_PRODUCTION_URL) return `https://${env.VERCEL_PROJECT_PRODUCTION_URL}`;
-  return `http://localhost:${env.PORT ?? "3000"}`;
+  const vercelHost = env.VERCEL_PROJECT_PRODUCTION_URL;
+  const url = env.NEXT_PUBLIC_APP_URL ?? (vercelHost ? `https://${vercelHost}` : undefined);
+  if (!url) return `http://localhost:${env.PORT ?? "3000"}`;
+
+  // Vercel can report the old custom domain for as long as it is attached.
+  const { hostname } = new URL(url);
+  if (hostname === "holdit.lol" || hostname === "www.holdit.lol") {
+    return "https://holdit-lol.vercel.app";
+  }
+  return url;
 }
 
 export const siteUrl = resolveSiteUrl();

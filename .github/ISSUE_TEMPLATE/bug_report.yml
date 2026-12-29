@@ -24,6 +24,6 @@ body:
     id: version
     attributes:
       label: Commit or version
-      description: The commit you were on, or "production" if this is on holdit.lol.
+      description: The commit you were on, or "production" if this is on holdit-lol.vercel.app.
     validations:
       required: true
